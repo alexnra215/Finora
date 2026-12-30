@@ -2,8 +2,8 @@
 
 | Tahap | Isi | Status |
 |---|---|---|
-| 1 | Fondasi, onboarding, dashboard, rekening, pencatatan | Kode selesai; menunggu verifikasi di ponsel |
-| 2 | Riwayat, transfer, pencarian, filter, perhitungan | Kode selesai; menunggu verifikasi di ponsel |
+| 1 | Fondasi, onboarding, dashboard, rekening, pencatatan | Kode selesai; build dan tes otomatis lulus; belum diuji di ponsel |
+| 2 | Riwayat, transfer, pencarian, filter, perhitungan | Kode selesai; build dan tes otomatis lulus; belum diuji di ponsel |
 | 3 | Anggaran harian/mingguan/kategori, rollover, peringatan, tabungan, keluarga, hiburan, investasi, lampiran struk | Belum |
 | 4 | Impor CSV/Excel, deteksi duplikat, laporan PDF/Excel/CSV | Belum |
 | 5 | Proxy backend dan FINORA Intelligence | Belum (butuh kunci API Anthropic) |
@@ -15,7 +15,7 @@
 
 | # | Kriteria | Status |
 |---|---|---|
-| 1–3 | Catat pemasukan, pengeluaran, transfer | Logika diuji; UI belum diuji di perangkat |
+| 1–3 | Catat pemasukan, pengeluaran, transfer | Logika dan penyimpanan diuji; layar belum diuji di perangkat |
 | 4 | Riwayat tersimpan | Diuji (hapus permanen ditolak database) |
 | 5 | Laporan harian/mingguan/bulanan akurat | Ringkasan diuji; modul laporan Tahap 4 |
 | 6–7 | Saldo cocok; transfer bukan pemasukan/pengeluaran | Diuji |
@@ -24,6 +24,6 @@
 | 15 | Pencatatan offline | Aplikasi tidak memakai jaringan |
 | 16–18 | Laptop opsional, cadangan, kunci API | Belum ada komponennya |
 | 19 | Aritmetika presisi | Diuji (integer) |
-| 20 | Bisa di-build dan dipasang | Menunggu GitHub Actions dan pemasangan di ponsel |
+| 20 | Bisa di-build dan dipasang | APK berhasil di-build di GitHub Actions (30/12/2026); pemasangan di ponsel belum diverifikasi |
 
 Catatan spesifikasi: bagian 3 masih menyebut "ALEX FINANCE AI"; aplikasi memakai **FINORA** sesuai bagian identitas merek.
