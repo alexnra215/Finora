@@ -14,7 +14,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v5
+      # Repo ini memakai ID commit SHA-256 yang belum ditangani actions/checkout,
+      # sehingga kode diambil dengan git biasa.
+      - name: Ambil kode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c http.extraheader="$auth" clone --no-checkout "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
+          git -c http.extraheader="$auth" fetch origin "$GITHUB_REF"
+          git checkout --detach FETCH_HEAD
 
       - uses: actions/setup-java@v5
         with:
