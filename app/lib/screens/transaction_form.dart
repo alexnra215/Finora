@@ -2,6 +2,7 @@ import 'package:finora_core/finora_core.dart';
 import 'package:flutter/material.dart';
 
 import '../state.dart';
+import '../widgets/budget_alert.dart';
 import '../widgets/common.dart';
 
 Future<void> openTransactionForm(
@@ -132,7 +133,9 @@ class _TransactionFormState extends State<TransactionForm> {
           if (!proceed) return;
         }
       }
+      final before = currentBudgetWatches(state);
       await state.run((repo) => repo.saveTransaction(txn, fee: fee));
+      if (mounted) await showBudgetAlert(context, before);
       if (mounted) Navigator.pop(context);
     } catch (e) {
       if (mounted) showError(context, e);

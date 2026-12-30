@@ -2,6 +2,7 @@ import 'package:finora_core/finora_core.dart';
 import 'package:flutter/material.dart';
 
 import 'accounts.dart';
+import 'budget.dart';
 import 'history.dart';
 import 'home.dart';
 import 'profile.dart';
@@ -23,8 +24,12 @@ class _ShellState extends State<Shell> {
       body: IndexedStack(
         index: _index,
         children: [
-          HomeScreen(onOpenHistory: () => setState(() => _index = 1)),
+          HomeScreen(
+            onOpenHistory: () => setState(() => _index = 1),
+            onOpenBudget: () => setState(() => _index = 2),
+          ),
           const HistoryScreen(),
+          const BudgetScreen(),
           const AccountsScreen(),
           const ProfileScreen(),
         ],
@@ -47,6 +52,10 @@ class _ShellState extends State<Shell> {
           NavigationDestination(
             icon: Icon(Icons.receipt_long_outlined),
             label: 'Transaksi',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.pie_chart_outline),
+            label: 'Anggaran',
           ),
           NavigationDestination(
             icon: Icon(Icons.account_balance_wallet_outlined),

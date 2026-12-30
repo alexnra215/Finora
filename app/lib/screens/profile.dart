@@ -90,7 +90,7 @@ class ProfileScreen extends StatelessWidget {
           const SectionCard(
             title: 'Tentang FINORA',
             child: Text(
-              'Versi 0.1.0 · Your Money. Your Future.\n\n'
+              'Versi 0.2.0 · Your Money. Your Future.\n\n'
               'Data hanya disimpan di perangkat ini. Ekspor dan cadangan belum '
               'tersedia, jadi jangan hapus aplikasi atau data aplikasinya.',
             ),

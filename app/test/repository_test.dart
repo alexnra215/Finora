@@ -131,6 +131,65 @@ void main() {
     expect((await repo.load()).transactions, isEmpty);
   });
 
+  test('batas anggaran tersimpan dan tidak terhapus oleh alokasi', () async {
+    await repo.saveLimits(
+      BudgetLimits(
+        daily: rp(50000),
+        categories: {'exp_food': rp(300000)},
+        thresholds: const [80, 100],
+      ),
+    );
+    await repo.saveAllocations(suggestedAllocations(rp(4000000)));
+    final data = await repo.load();
+    expect(data.limits.daily, rp(50000));
+    expect(data.limits.weekly, 0);
+    expect(data.limits.categories, {'exp_food': rp(300000)});
+    expect(data.limits.thresholds, [80, 100]);
+    expect(data.allocations.length, 5);
+  });
+
+  test('setor, tarik, dan hapus memengaruhi progres tujuan', () async {
+    await repo.saveGoal(
+      SavingsGoal(
+        id: 'g',
+        name: 'Darurat',
+        accountId: 'acc_emergency',
+        target: rp(1000000),
+        createdAt: now,
+        updatedAt: now,
+      ),
+      initial: rp(100000),
+    );
+    Future<int> saved() async {
+      final data = await repo.load();
+      return goalEntries(
+        'g',
+        data.contributions,
+        data.transactions,
+      ).fold<int>(0, (sum, e) => sum + e.amount);
+    }
+
+    await repo.contribute(
+      txn('s', TxType.transfer, 200000, from: 'acc_bri', to: 'acc_emergency'),
+      goalId: 'g',
+      withdraw: false,
+    );
+    expect(await saved(), rp(300000));
+    expect((await ledger()).totals().expense, 0);
+
+    await expectLater(
+      repo.contribute(
+        txn('w', TxType.transfer, 400000, from: 'acc_emergency', to: 'acc_bri'),
+        goalId: 'g',
+        withdraw: true,
+      ),
+      throwsA(isA<ValidationException>()),
+    );
+
+    await repo.setDeleted('s', deleted: true);
+    expect(await saved(), rp(100000));
+  });
+
   test('transaksi tidak bisa dihapus permanen', () async {
     await repo.saveTransaction(
       txn('i', TxType.income, 50000, to: 'acc_cash', cat: 'inc_salary'),

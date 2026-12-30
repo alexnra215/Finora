@@ -9,9 +9,14 @@ import 'transaction_detail.dart';
 import 'transaction_form.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key, required this.onOpenHistory});
+  const HomeScreen({
+    super.key,
+    required this.onOpenHistory,
+    required this.onOpenBudget,
+  });
 
   final VoidCallback onOpenHistory;
+  final VoidCallback onOpenBudget;
 
   @override
   Widget build(BuildContext context) {
@@ -36,6 +41,15 @@ class HomeScreen extends StatelessWidget {
           return MonthFlow(Dates.monthShort(key), t.income, t.expense);
         }(),
     ];
+    final thresholds = state.data.limits.thresholds;
+    final warnings =
+        budgetWatches(
+            ledger,
+            allocations,
+            state.data.limits,
+            Dates.ymd(DateTime.now()),
+          ).where((w) => w.reached(thresholds) != null).toList()
+          ..sort((a, b) => b.percent.compareTo(a.percent));
     final categories = ledger.byCategory(TxType.expense, range);
     final accounts = state.data.accounts.where((a) => !a.archived).toList();
     final recent = searchHistory(
@@ -147,6 +161,26 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
           ),
+          if (warnings.isNotEmpty) ...[
+            gap,
+            Card(
+              child: ListTile(
+                leading: Icon(
+                  Icons.warning_amber_rounded,
+                  color: FinoraColors.expense(context),
+                ),
+                title: const Text('Peringatan anggaran'),
+                subtitle: Text(
+                  [
+                    for (final w in warnings.take(3))
+                      '${w.label}: ${w.percent}% terpakai',
+                  ].join('\n'),
+                ),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: onOpenBudget,
+              ),
+            ),
+          ],
           gap,
           Row(
             children: [

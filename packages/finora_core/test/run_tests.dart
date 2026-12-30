@@ -328,6 +328,90 @@ void main() {
     expect({for (var i = 0; i < 2000; i++) newId()}.length, 2000);
   });
 
+  final allocations = suggestedAllocations(rp(3000000));
+  const limits = BudgetLimits(
+    daily: 100000000 ~/ 100 * 5, // Rp50.000
+    categories: {'exp_food': 3000000},
+  ); // Rp30.000
+
+  test('pantauan anggaran harian, pos, kategori', () {
+    final w = {
+      for (final x in budgetWatches(ledger, allocations, limits, '2026-12-10'))
+        x.key: x,
+    };
+    expect(w['daily']!.spent ~/ 100, 687500 - 350000);
+    expect(w['bucket:entertainment']!.excess ~/ 100, 50000);
+    expect(w['cat:exp_food']!.spent ~/ 100, 35000);
+    expect(w['cat:exp_food']!.percent, 117);
+    expect(w.containsKey('weekly'), false);
+    expect(w.containsKey('bucket:savings'), false);
+  });
+
+  test('ambang peringatan', () {
+    const t = BudgetLimits.defaultThresholds;
+    expect(const BudgetWatch('k', 'k', 499, 1000).reached(t), null);
+    expect(const BudgetWatch('k', 'k', 500, 1000).reached(t), 50);
+    expect(const BudgetWatch('k', 'k', 1200, 1000).reached(t), 100);
+    List<BudgetWatch> at(int spent) => [BudgetWatch('k', 'k', spent, 1000)];
+    expect(newlyReached(at(400), at(800), t).length, 1);
+    expect(newlyReached(at(800), at(850), t).length, 0);
+    expect(newlyReached(at(1100), at(1200), t).length, 1);
+    expect(newlyReached(at(1200), at(1200), t).length, 0);
+    expect(BudgetLimits.parseThresholds('90, 50,100'), [50, 90, 100]);
+    expect(BudgetLimits.parseThresholds('0,50'), null);
+    expect(BudgetLimits.parseThresholds(''), null);
+    expect(daysLeftInMonth('2026-12-30'), 2);
+  });
+
+  final goal = SavingsGoal(
+    id: 'g',
+    name: 'Darurat',
+    accountId: 'nabung',
+    target: rp(1000000),
+    targetDate: '2027-04-30',
+    monthlyContribution: rp(200000),
+    createdAt: now,
+    updatedAt: now,
+  );
+  Contribution contribution(int amount, [String? txId]) => Contribution(
+    id: newId(),
+    goalId: 'g',
+    transactionId: txId,
+    amount: rp(amount),
+    date: '2026-12-01',
+    createdAt: now,
+  );
+
+  test('progres tujuan mengikuti transaksi', () {
+    final setor = tx(TxType.transfer, 250000, from: 'bri', to: 'nabung');
+    final tarik = tx(TxType.transfer, 50000, from: 'nabung', to: 'bri');
+    final hapus = tx(
+      TxType.transfer,
+      900000,
+      from: 'bri',
+      to: 'nabung',
+      deletedAt: now,
+    );
+    final entries = goalEntries(
+      'g',
+      [
+        contribution(100000),
+        contribution(1, setor.id), // nominal mengikuti transaksi
+        contribution(-1, tarik.id),
+        contribution(900000, hapus.id),
+      ],
+      [setor, tarik, hapus],
+    );
+    final p = GoalProgress(goal, entries, '2026-12-30');
+    expect(p.saved ~/ 100, 300000);
+    expect(p.remaining ~/ 100, 700000);
+    expect(p.percent, 30);
+    expect(p.monthsNeeded, 4);
+    expect(p.estimatedMonth, '2027-04');
+    expect(p.suggestedMonthly! ~/ 100, 175000);
+    expect(SavingsGoal.fromMap(goal.toMap()).toMap(), goal.toMap());
+  });
+
   stdout.writeln('$_passed lulus, ${_failures.length} gagal');
   for (final f in _failures) {
     stdout.writeln('GAGAL: $f');

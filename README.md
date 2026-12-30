@@ -2,7 +2,7 @@
 
 **Your Money. Your Future.** Aplikasi Android pengelola keuangan pribadi, berbahasa Indonesia, local-first.
 
-## Yang sudah ada (v0.1.0 — Tahap 1 dan 2)
+## Yang sudah ada (v0.2.0 — Tahap 1, 2, dan sebagian 3)
 
 - Onboarding: profil, pendapatan, tanggal gajian, tujuan, profil risiko, saldo awal.
 - Dashboard: saldo, pemasukan/pengeluaran, sisa anggaran, tabungan, dana darurat, investasi, grafik.
@@ -10,8 +10,10 @@
 - Transaksi: pemasukan, pengeluaran, transfer (dengan biaya admin), ubah, hapus yang bisa dipulihkan, riwayat perubahan.
 - Riwayat: kelompok harian/mingguan/bulanan, pencarian, filter, urutan.
 - Kategori dan subkategori, alokasi anggaran, tema terang/gelap, sembunyikan saldo.
+- Batas harian, mingguan, dan per kategori dengan peringatan di dalam aplikasi.
+- Tujuan tabungan: setor, tarik, progres, dan perkiraan tercapai.
 
-Belum ada: peringatan anggaran, tujuan tabungan, impor, laporan/ekspor, FINORA Intelligence, PIN/biometrik, sinkronisasi laptop. Lihat [docs/RENCANA.md](docs/RENCANA.md).
+Belum ada: notifikasi sistem, rollover anggaran, modul keluarga dan investasi, lampiran struk, impor, laporan/ekspor, FINORA Intelligence, PIN/biometrik, sinkronisasi laptop. Lihat [docs/RENCANA.md](docs/RENCANA.md).
 
 ## Mendapatkan APK (tanpa memasang apa pun)
 

@@ -108,9 +108,12 @@ class BarItem {
 }
 
 class HorizontalBars extends StatelessWidget {
-  const HorizontalBars(this.items, {super.key});
+  const HorizontalBars(this.items, {super.key, this.overIsBad = true});
 
   final List<BarItem> items;
+
+  /// Untuk anggaran, melampaui batas itu buruk; untuk tabungan tidak.
+  final bool overIsBad;
 
   @override
   Widget build(BuildContext context) {
@@ -139,7 +142,7 @@ class HorizontalBars extends StatelessWidget {
                   value: ratio(item.value, item.max ?? peak),
                   minHeight: 6,
                   borderRadius: BorderRadius.circular(3),
-                  color: item.max != null && item.value > item.max!
+                  color: overIsBad && item.max != null && item.value > item.max!
                       ? FinoraColors.expense(context)
                       : FinoraColors.gold,
                 ),
