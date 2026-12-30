@@ -1,0 +1,7 @@
+name: finora_core
+description: Logika keuangan FINORA (Dart murni, tanpa dependensi pihak ketiga).
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.9.0

@@ -1,0 +1,21 @@
+.dart_tool/
+build/
+dist/
+pubspec.lock
+.flutter-plugins*
+.packages
+.metadata
+__pycache__/
+*.iml
+.idea/
+
+# Folder platform dibuat ulang oleh `flutter create`
+app/android/
+app/README.md
+
+# Rahasia: jangan pernah di-commit
+*.jks
+*.keystore
+key.properties
+.env
+*KUNCI*
